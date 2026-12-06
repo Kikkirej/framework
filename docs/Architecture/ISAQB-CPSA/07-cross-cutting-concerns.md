@@ -5,7 +5,7 @@ Aspects which are not clearly connectable for one module.
 This can be for example...
 
 * ... Configuration
-* ... Security (Authn/Authz/Encryption)
+* ... Security (Authn/Authz/Encryption), see [Security](../../security/index.md)
 * ... Protocol (Tracing/Logging/Audit)
 * ... Persistence
 * ... Monitoring

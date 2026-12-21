@@ -88,4 +88,4 @@ Which way to go afterwards depends on the situation:
 
 ## Sources
 
-1. Rachel Potvin, Josh Levenberg: *Why Google Stores Billions of Lines of Code in a Single Repository*. Communications of the ACM 59(7), 2016. <https://doi.org/10.1145/2854146>
+1. Rachel Potvin, Josh Levenberg: *Why Google Stores Billions of Lines of Code in a Single Repository*. Communications of the ACM 59(7), 2016. <https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/> (DOI: <https://doi.org/10.1145/2854146>)

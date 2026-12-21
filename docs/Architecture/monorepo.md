@@ -70,6 +70,8 @@ The limits are practical. A very large monorepo does not fit into the context of
 
 ## Synthetic monorepos
 
+![Separate repositories, workspace (synthetic monorepo) and monorepo: what a coding agent can see](img/workspace-connections.svg)
+
 Most organizations have many repositories already and cannot move them into one. A **synthetic monorepo** (also called a virtual monorepo) tries to give the benefits of a monorepo on top of the existing repositories. A tool or service typically
 
 * assembles the repositories into one working tree or view,

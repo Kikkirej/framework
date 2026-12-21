@@ -42,6 +42,8 @@ Moving everything into one real monorepo would fix this, but it means migrating 
 
 ## The idea
 
+![Separate repositories, workspace (synthetic monorepo) and monorepo: what a coding agent can see](img/workspace-connections.svg)
+
 A separate **workspace repository** knows which repositories belong together. Its setup command clones them into a subfolder, and the agent starts at the top.
 
 ```text

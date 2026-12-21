@@ -3,6 +3,9 @@
 !!! info "Made with Claude"
     This chapter was drafted with the help of Claude (AI assistant by Anthropic) from a concept draft and then reviewed and decided on by the author. The concept was tried on a real project, see [Trial](#trial).
 
+!!! warning "A workaround"
+    The workspace is a workaround, not a monorepo. It gives an agent the view of all related repos, but no atomic change, no generated dependency graph and no single history. See [Monorepos, Synthetic Monorepos and AI Coding](monorepo.md) for what a monorepo is and when to move on.
+
 ## Summary
 
 Coding agents work best when they can see all the code a change affects. With many separate repositories, they can't. A synthetic monorepo solves this with a tool that connects the repositories through a shared dependency graph.

@@ -14,7 +14,7 @@ This concept gets most of that benefit with a small git repository, a shell scri
 
 ## Trial
 
-The concept was tried on a real older project with 13 repositories. The workspace repo contained `AGENTS.md`, `CLAUDE.md`, `repos.txt` and the `ws` script with the commands `setup`, `status`, `list`, `start`, `push` and `build`.
+The concept was tried on a real older project with 13 repositories. The [workspace repo of the trial](https://github.com/ProjectAlexandria/monorepo-workspace) is public and can serve as a starting point. The workspace repo contained `AGENTS.md`, `CLAUDE.md`, `repos.txt` and the `ws` script with the commands `setup`, `status`, `list`, `start`, `push` and `build`.
 
 What the trial showed:
 

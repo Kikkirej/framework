@@ -1,13 +1,24 @@
 # Lightweight Workspace for AI Coding Across Repositories
 
 !!! info "Made with Claude"
-    This chapter was drafted with the help of Claude (AI assistant by Anthropic) from a concept draft and then reviewed and decided on by the author. It is an idea of how to work, not a tested setup.
+    This chapter was drafted with the help of Claude (AI assistant by Anthropic) from a concept draft and then reviewed and decided on by the author. The concept was tried on a real project, see [Trial](#trial).
 
 ## Summary
 
 Coding agents work best when they can see all the code a change affects. With many separate repositories, they can't. A synthetic monorepo solves this with a tool that connects the repositories through a shared dependency graph.
 
 This concept gets most of that benefit with a small git repository, a shell script and an instruction file. The existing repositories, their CI and their releases stay as they are. A check across repositories and a coordinated merge can be added later, if they turn out to be needed.
+
+## Trial
+
+The concept was tried on an older project of the author, [Project Alexandria](https://github.com/ProjectAlexandria/monorepo-workspace): a Camunda-based analysis system with 13 Maven and Spring Boot repositories. The workspace repo contains `AGENTS.md`, `CLAUDE.md`, `repos.txt` and the `ws` script with the commands `setup`, `status`, `list`, `start`, `push` and `build`.
+
+What the trial showed:
+
+* **Stage 1 works with no change to the existing repos.** Setup, shared branch names and the agent instructions were enough to make a change across repos from one session.
+* **The most useful part of `AGENTS.md` was the list of hidden couplings,** not the repo map. In this project the repos share Camunda topic names and process variables, one database schema that each service declares on its own, a shared folder layout, configuration keys and the deployment files. None of these show up in a build, so an agent only finds them if they are written down.
+* **Green per-repo builds proved little.** Every build passed, yet several services failed at startup (a missing XML library, incompatible client libraries).
+* **A small script can do much of stages 2 and 3.** It opened one linked PR per repo, waited for green checks and merged in dependency order. The workspace has no `ws pr` and `ws merge` yet; they would be the next commands.
 
 ## What changes for the developer
 
@@ -80,9 +91,9 @@ Each stage is useful on its own. The next one is only worth building when its tr
 | 2. Shared check | Every MR builds the matching branches of all repos together | A change breaks another repo after the merge |
 | 3. Merge orchestrator | A CI job merges all linked MRs once every one is approved and green | Merging by hand becomes a burden or goes wrong |
 
-**Shared check.** An MR in any repo starts a pipeline in the workspace repo. It checks out the same branch in every repo that has it, uses the default branch for the rest, and builds everything together.
+**Shared check.** An MR in any repo starts a pipeline in the workspace repo. It checks out the same branch in every repo that has it, uses the default branch for the rest, and builds everything together. It must also start the services and run a smoke test: in the trial, every per-repo build was green, yet several services failed at startup.
 
-**Merge orchestrator.** A label on one MR starts it. The job collects the MRs with the same branch name and merges nothing until all of them are approved, green and free of conflicts. It stops if a repo has the branch but no MR. It can be run again after a failure and then skips what is already merged. Stage 2 should come first, because its result is what "green" means here.
+**Merge orchestrator.** A label on one MR starts it. The job collects the MRs with the same branch name and merges nothing until all of them are approved, green and free of conflicts. It stops if a repo has the branch but no MR. It can be run again after a failure and then skips what is already merged. Stage 2 should come first, because its result is what "green" means here. In the trial, a small script opened one linked PR per repo, waited for green checks and merged in dependency order.
 
 ## Comparison
 
@@ -102,9 +113,12 @@ Git submodules were considered as well. They pin exact commits, but every change
 ## Limits
 
 * **Changes are not atomic.** For a short time, only some of the MRs are merged. Library changes should therefore be backward compatible where possible.
-* **The repo map can go out of date.** The agent then misses affected repos. The map needs an owner, or a job that generates it from the build files.
+* **The repo map can go out of date.** The agent then misses affected repos. The map needs an owner, or a job that generates it from the build files. In the trial it drifted within days: a topic name, a Java version and a README line were already wrong. Topics and versions can be read from the build files and the code.
 * **Rules are not enforced.** Until stage 2, `AGENTS.md` is only guidance. Protected branches in each repo remain necessary.
-* **It suits a limited number of repos.** With very many, cloning, building and describing everything by hand becomes a burden.
+* **It suits a limited number of repos.** With very many, cloning, building and describing everything by hand becomes a burden. The trial with 13 repos stayed manageable.
+* **Build wrappers may not be executable.** Some repos store `mvnw` without the execute bit, so `ws build` has to run it through `sh`.
+* **Renames and image order matter.** A renamed repo breaks the URL in `repos.txt` and every image reference to it. The rename and the deployment repo must be merged in the right order, and the new image must exist before it is referenced.
+* **Existing CI is not guaranteed.** "Repos and CI stay as they are" needs a check first. In the trial, 12 of 13 pipelines had been disabled for inactivity, and one repo had none.
 * **`git clean -ffdx` in the workspace root deletes the clones**, including work that has not been pushed.
 
 ## When to choose something else
@@ -128,6 +142,6 @@ A way to try the idea on a small scale:
 
 ## Open points
 
-* GitLab or GitHub? This decides how stages 2 and 3 are built.
-* Maven, Gradle or both? This decides how the shared build is set up.
+* GitLab or GitHub? This decides how stages 2 and 3 are built. The trial ran on GitHub with GitHub Actions, so that is the likely answer.
+* Maven, Gradle or both? This decides how the shared build is set up. The trial used Maven only.
 * Who owns the repo map?

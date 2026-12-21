@@ -1,13 +1,22 @@
 # Lightweight Workspace for AI Coding Across Repositories
 
 !!! info "Made with Claude"
-    This chapter was drafted with the help of Claude (AI assistant by Anthropic) from a concept draft and then reviewed and decided on by the author. It is a concept, not a tested setup: the effort levels and the repo limit below are estimates.
+    This chapter was drafted with the help of Claude (AI assistant by Anthropic) from a concept draft and then reviewed and decided on by the author. It is an idea of how to work, not a tested setup.
 
 ## Summary
 
 Coding agents work best when they can see all the code a change affects. With many separate repositories, they can't. A synthetic monorepo solves this with a tool that connects the repositories through a shared dependency graph.
 
 This concept gets most of that benefit with a small git repository, a shell script and an instruction file. The existing repositories, their CI and their releases stay as they are. A check across repositories and a coordinated merge can be added later, if they turn out to be needed.
+
+## What changes for the developer
+
+* **Start in the workspace, not in a single repo.** Open the agent at the workspace root; it sees all related repos and the repo map.
+* **Use `./ws` for the routine steps.** `setup` to get the repos, `start` to create the same branch everywhere, `push` to push all of them.
+* **Name the branch once.** The same branch name in every affected repo is what links the changes.
+* **Describe a cross-repo change in one session.** The agent can edit a library and its users together and build them in dependency order, instead of one session per repo.
+* **Nothing else changes.** Each repo keeps its own MRs, reviews, CI and releases. Merge libraries first.
+* **Keep the repo map current.** A new dependency or repo belongs in `AGENTS.md`, so the agent finds it next time.
 
 ## The problem
 
@@ -65,11 +74,11 @@ Three decisions keep it simple:
 
 Each stage is useful on its own. The next one is only worth building when its trigger occurs.
 
-| Stage | Adds | Trigger | Effort |
-|---|---|---|---|
-| 1. Workspace | Setup, shared branches, agent instructions | Start here | Low |
-| 2. Shared check | Every MR builds the matching branches of all repos together | A change breaks another repo after the merge | Medium |
-| 3. Merge orchestrator | A CI job merges all linked MRs once every one is approved and green | Merging by hand becomes a burden or goes wrong | Medium |
+| Stage | Adds | Trigger |
+|---|---|---|
+| 1. Workspace | Setup, shared branches, agent instructions | Start here |
+| 2. Shared check | Every MR builds the matching branches of all repos together | A change breaks another repo after the merge |
+| 3. Merge orchestrator | A CI job merges all linked MRs once every one is approved and green | Merging by hand becomes a burden or goes wrong |
 
 **Shared check.** An MR in any repo starts a pipeline in the workspace repo. It checks out the same branch in every repo that has it, uses the default branch for the rest, and builds everything together.
 
@@ -95,7 +104,7 @@ Git submodules were considered as well. They pin exact commits, but every change
 * **Changes are not atomic.** For a short time, only some of the MRs are merged. Library changes should therefore be backward compatible where possible.
 * **The repo map can go out of date.** The agent then misses affected repos. The map needs an owner, or a job that generates it from the build files.
 * **Rules are not enforced.** Until stage 2, `AGENTS.md` is only guidance. Protected branches in each repo remain necessary.
-* **It suits a limited number of repos.** Beyond roughly 10 to 15, cloning, building and describing everything by hand is likely to become a burden. This range is an estimate, not a measurement.
+* **It suits a limited number of repos.** With very many, cloning, building and describing everything by hand becomes a burden.
 * **`git clean -ffdx` in the workspace root deletes the clones**, including work that has not been pushed.
 
 ## When to choose something else
@@ -107,10 +116,12 @@ Little is lost by starting here: the repo map, the dependency order and the shar
 
 ## Trying it out
 
+A way to try the idea on a small scale:
+
 1. Choose the 3 to 5 repos that change together most often.
 2. List them in `repos.txt` and fill in the repo map.
 3. Make a few real changes across repos with an agent.
-4. Decide on stage 2 based on these questions:
+4. Look at these questions to see whether stage 2 is needed:
     * Did the agent find every affected repo?
     * How often did something break only after the merge?
     * How much time did coordinating the MRs take?

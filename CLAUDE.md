@@ -36,6 +36,7 @@ All content lives under `docs/`:
 - `docs/Architecture/Content-Framework/` — TOGAF-inspired document templates (Architecture Vision, Contract, Principles, Building Blocks, etc.)
 - `docs/saas-ops/` — SaaS Operations topics (authentication, communication)
 - `docs/security/` — Security topics, starting with post-quantum cryptography (`post-quantum/`: motivation, inventory, algorithms, OpenSSL, Java, other languages, reverse proxies and databases, cloud/Kubernetes, VPN, SSH, signing)
+- `docs/source-control/monorepo/` — Monorepos, synthetic monorepos and the lightweight workspace for AI coding
 - `docs/technologies/Workflow-Engines/` — Workflow engine index and technology comparisons
 
 There is no `nav:` key in `mkdocs.yml`; navigation is generated from the folder structure under `docs/`.

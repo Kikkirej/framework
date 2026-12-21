@@ -1,7 +1,7 @@
 # Monorepos, Synthetic Monorepos and AI Coding
 
 !!! info "Made with Claude"
-    This chapter was drafted with the help of Claude (AI assistant by Anthropic) and then reviewed and decided on by the author. The figures for Google come from the paper in the [source list](#sources) and describe the state of 2015; verify them there before relying on them.
+    This chapter was drafted with the help of Claude (AI assistant by Anthropic) and then reviewed and decided on by the author. Only the abstract of the Google paper in the [source list](#sources) could be read when drafting; the properties and costs listed for Google below are from memory of the paper and should be checked against its full text.
 
 ## What a monorepo is
 
@@ -19,11 +19,7 @@ A monorepo has no fixed definition beyond "one repository". What makes it work i
 
 ## Example: Google
 
-Google is the best known case. Potvin and Levenberg describe it in *Why Google Stores Billions of Lines of Code in a Single Repository* (Communications of the ACM, 2016). For January 2015 the paper reports, among others:
-
-* about 1 billion files and 2 billion lines of code, 86 TB of data,
-* more than 25,000 developers working in the same repository,
-* around 40,000 commits per workday, a large share of them made by automated tools.
+Google is the best known case. Potvin and Levenberg describe it in *Why Google Stores Billions of Lines of Code in a Single Repository* (Communications of the ACM, 2016). According to its abstract, the monolithic repository is the common source of truth for tens of thousands of developers around the world, and the paper covers the scale of the codebase, the custom-built repository, the reasons for the model and its advantages and trade-offs.
 
 The paper names the properties Google values most:
 

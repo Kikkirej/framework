@@ -1,7 +1,7 @@
 # Monorepos, Synthetic Monorepos and AI Coding
 
 !!! info "Made with Claude"
-    This chapter was drafted with the help of Claude (AI assistant by Anthropic) and then reviewed and decided on by the author. Only the abstract of the Google paper in the [source list](#sources) could be read when drafting; the properties and costs listed for Google below are from memory of the paper and should be checked against its full text.
+    This chapter was drafted with the help of Claude (AI assistant by Anthropic) and then reviewed and decided on by the author. The figures and statements about Google are taken from the paper in the [source list](#sources) and describe the state of January 2015.
 
 ## What a monorepo is
 
@@ -19,17 +19,38 @@ A monorepo has no fixed definition beyond "one repository". What makes it work i
 
 ## Example: Google
 
-Google is the best known case. Potvin and Levenberg describe it in *Why Google Stores Billions of Lines of Code in a Single Repository* (Communications of the ACM, 2016). According to its abstract, the monolithic repository is the common source of truth for tens of thousands of developers around the world, and the paper covers the scale of the codebase, the custom-built repository, the reasons for the model and its advantages and trade-offs.
+Google is the best known case, and it is an **extreme example**. Potvin and Levenberg describe it in *Why Google Stores Billions of Lines of Code in a Single Repository* (Communications of the ACM, 2016). The paper reports for January 2015:
 
-The paper names the properties Google values most:
+| Measure | Value |
+|---|---|
+| Files | 1 billion |
+| Source files | 9 million |
+| Lines of source code | 2 billion |
+| History | 35 million commits |
+| Size of content | 86 TB |
+| Commits per workday | 40,000 (16,000 by humans, 24,000 by automated systems) |
+| Developers | more than 25,000, about 95% of all Google developers |
 
-* **One version of everything.** There is no choice between library versions, so no diamond dependency problems.
-* **Atomic changes.** An API and all its callers change in one commit.
-* **Large-scale refactoring.** Because all callers are in the same tree, a change can be applied to the whole codebase at once.
-* **Visibility and reuse.** Engineers find existing code, and cross-team collaboration needs no repo setup.
-* **Trunk-based development.** Almost everybody works at the head, with short-lived changes.
+For comparison, the paper names the Linux kernel as a large open source repository with about 15 million lines of code in 40,000 files.
 
-It also names the costs: the tooling is a major investment (custom version control, a cloud-based build system, code review and test infrastructure), the repository is hard to browse without good search, and unused or deprecated code and dependencies must be actively kept in check. Google's approach is not a recipe for a smaller company; the paper is explicit that it fits Google's scale and tooling.
+!!! warning "Google is not the benchmark for a normal company"
+    The scale above is orders of magnitude beyond what almost any organization has. Google could not find a commercial or open source version control system that supports it and built its own (Piper), together with a cloud-based workspace client (CitC), a distributed build and test system, a code review tool and tools for large-scale automated changes. The authors state that the model "is not for everyone" and suits organizations like Google, with an open and collaborative culture. Google itself keeps its Android and Chrome code in Git, split into more than 800 repositories in the case of Android. The example shows that the model can scale, not that it is easy or cheap.
+
+The paper names these advantages:
+
+* **One source of truth and unified versioning.** There is no doubt which repository holds the authoritative version of a file.
+* **Simplified dependency management.** There is only one version of each dependency, which avoids the diamond dependency problem.
+* **Atomic changes.** A developer can rename a class or function in a single commit without breaking builds or tests.
+* **Large-scale refactoring.** Changes can touch hundreds or thousands of files in one operation, and tools can analyze and change the whole codebase.
+* **Collaboration across teams and flexible ownership.** Engineers never have to fork or merge across repositories, and team boundaries can move without moving code.
+* **Code visibility and a clear tree structure.**
+* **Trunk-based development.** Most developers work at the head, and branches are used mainly for releases.
+
+It names the costs in three groups:
+
+* **Tooling investment** for development and execution, which also has to scale to the size of the repository and is computationally expensive to run.
+* **Codebase complexity,** including unnecessary dependencies and difficulties with code discovery. It is easy to add dependencies, so teams may not think about their dependency graph.
+* **Effort invested in code health,** such as tools that remove dead code, split large changes, and assign reviews.
 
 ## Value for AI coding
 

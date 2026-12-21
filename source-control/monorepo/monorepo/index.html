@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Fabian Lemke" name="author"/>
+<link href="https://kikkirej.github.io/framework/source-control/monorepo/monorepo/" rel="canonical"/>
+<link href="../../../security/post-quantum/vpn/" rel="prev"/>
+<link href="../workspace-for-ai-coding/" rel="next"/>
+<link href="../../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>Monorepos, Synthetic Monorepos and AI Coding - Fabian's Framework</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#monorepos-synthetic-monorepos-and-ai-coding">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Fabian's Framework" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="Fabian's Framework">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Fabian's Framework
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Monorepos, Synthetic Monorepos and AI Coding
+            
+          </span>
+</div>
+</div>
+</div>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Fabian's Framework" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="Fabian's Framework">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    Fabian's Framework
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../mermaid-example/">
+<span class="md-ellipsis">
+    
+  
+    Example for Mermaid
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/capability-building/">
+<span class="md-ellipsis">
+    
+  
+    Building EA Capability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/technology-harmonization/">
+<span class="md-ellipsis">
+    
+  
+    Technology Harmonization across Products
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Content Framework
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Content Framework
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_3_2" id="__nav_3_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Documents
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_3_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Documents
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-contract/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Contract
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-definition-document/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Definition Document (ADD)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-principles/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Principles
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-repository/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Repository
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-requirements-specification/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Requirement Specification
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-vision/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Vision
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/arch-work-request/">
+<span class="md-ellipsis">
+    
+  
+    Request for Architecture Work
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/building-block/">
+<span class="md-ellipsis">
+    
+  
+    Building block
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/change-request/">
+<span class="md-ellipsis">
+    
+  
+    Change Request
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/compliance-assessment/">
+<span class="md-ellipsis">
+    
+  
+    Compliance Assessment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/infrastructure-definition/">
+<span class="md-ellipsis">
+    
+  
+    Infrastructure Definition and Sizing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/portfolio-documentation/">
+<span class="md-ellipsis">
+    
+  
+    Portfolio documentation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/Content-Framework/Documents/product-project-documentation/">
+<span class="md-ellipsis">
+    
+  
+    Product / Project Documentation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    ISAQB CPSA
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    ISAQB CPSA
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/">
+<span class="md-ellipsis">
+    
+  
+    Intro
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/01-what-is-architecture/">
+<span class="md-ellipsis">
+    
+  
+    What is architecture?
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/02-correct-procedure/">
+<span class="md-ellipsis">
+    
+  
+    Correct Procedure...
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/03-context-and-influences/">
+<span class="md-ellipsis">
+    
+  
+    Context and Influences
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/04-architecture-development/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/05-meta-architecture/">
+<span class="md-ellipsis">
+    
+  
+    Meta Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/06-modularization/">
+<span class="md-ellipsis">
+    
+  
+    Modularization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/07-cross-cutting-concerns/">
+<span class="md-ellipsis">
+    
+  
+    Cross Cutting Concerns
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/08-concrecte-technical-aspects/">
+<span class="md-ellipsis">
+    
+  
+    Concrete Technical Aspects
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/09-architecture-documentation/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Documentation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../Architecture/ISAQB-CPSA/10-architecture-rating/">
+<span class="md-ellipsis">
+    
+  
+    Architecture Rating
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Saas ops
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Saas ops
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../saas-ops/authentication/">
+<span class="md-ellipsis">
+    
+  
+    Authentication/Authorization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../saas-ops/communication/">
+<span class="md-ellipsis">
+    
+  
+    Client Communication
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/">
+<span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Post quantum
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Post quantum
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum cryptography
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/algorithms/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum algorithms
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/cloud-kubernetes/">
+<span class="md-ellipsis">
+    
+  
+    Cloud load balancers and Kubernetes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/inventory/">
+<span class="md-ellipsis">
+    
+  
+    Finding what to migrate
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/java/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum in Java
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/languages/">
+<span class="md-ellipsis">
+    
+  
+    Other languages and runtimes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/openssl/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum with OpenSSL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/reverse-proxies/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum TLS in reverse proxies
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/signing/">
+<span class="md-ellipsis">
+    
+  
+    Signatures, certificates and tokens
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/ssh/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum SSH
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../security/post-quantum/vpn/">
+<span class="md-ellipsis">
+    
+  
+    Post-quantum VPNs
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Source control
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Source control
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Monorepo
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Monorepo
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Monorepos, Synthetic Monorepos and AI Coding
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Monorepos, Synthetic Monorepos and AI Coding
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-a-monorepo-is">
+<span class="md-ellipsis">
+      
+        What a monorepo is
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#example-google">
+<span class="md-ellipsis">
+      
+        Example: Google
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#value-for-ai-coding">
+<span class="md-ellipsis">
+      
+        Value for AI coding
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#synthetic-monorepos">
+<span class="md-ellipsis">
+      
+        Synthetic monorepos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-workspace-is-only-a-workaround">
+<span class="md-ellipsis">
+      
+        The workspace is only a workaround
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sources">
+<span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../workspace-for-ai-coding/">
+<span class="md-ellipsis">
+    
+  
+    Lightweight Workspace for AI Coding Across Repositories
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Technologies
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Technologies
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Workflow Engines
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflow Engines
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../technologies/Workflow-Engines/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../technologies/Workflow-Engines/technology-comparison/">
+<span class="md-ellipsis">
+    
+  
+    Workflow Engine - Technology comparison
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-a-monorepo-is">
+<span class="md-ellipsis">
+      
+        What a monorepo is
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#example-google">
+<span class="md-ellipsis">
+      
+        Example: Google
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#value-for-ai-coding">
+<span class="md-ellipsis">
+      
+        Value for AI coding
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#synthetic-monorepos">
+<span class="md-ellipsis">
+      
+        Synthetic monorepos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-workspace-is-only-a-workaround">
+<span class="md-ellipsis">
+      
+        The workspace is only a workaround
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sources">
+<span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="monorepos-synthetic-monorepos-and-ai-coding">Monorepos, Synthetic Monorepos and AI Coding</h1>
+<div class="admonition info">
+<p class="admonition-title">Made with Claude</p>
+<p>This chapter was drafted with the help of Claude (AI assistant by Anthropic) and then reviewed and decided on by the author. The figures and statements about Google are taken from the paper in the <a href="#sources">source list</a> and describe the state of January 2015.</p>
+</div>
+<h2 id="what-a-monorepo-is">What a monorepo is</h2>
+<p>A <strong>monorepo</strong> keeps the code of many projects, services and libraries in <strong>one version control repository</strong>. It is not the same as a monolith: the code can still be built, tested, deployed and released as many independent services. Only the storage and the history are shared.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Multi-repo</th>
+<th>Monorepo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositories</td>
+<td>One per service or library</td>
+<td>One for everything</td>
+</tr>
+<tr>
+<td>Change across components</td>
+<td>One change per repo, coordinated by people</td>
+<td>One commit, one review</td>
+</tr>
+<tr>
+<td>Dependencies between components</td>
+<td>Released versions</td>
+<td>Usually the current state of the main branch</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>Each team sees its own code</td>
+<td>Everybody can see (and search) everything, subject to permissions</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Standard git hosting is enough</td>
+<td>Needs build, test and review tooling that works on a large tree</td>
+</tr>
+</tbody>
+</table>
+<p>A monorepo has no fixed definition beyond "one repository". What makes it work is the way of working around it: one main branch, small and frequent commits, one version of each dependency, and a build system that knows which parts a change affects.</p>
+<h2 id="example-google">Example: Google</h2>
+<p>Google is the best known case, and it is an <strong>extreme example</strong>. Potvin and Levenberg describe it in <em>Why Google Stores Billions of Lines of Code in a Single Repository</em> (Communications of the ACM, 2016). The paper reports for January 2015:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files</td>
+<td>1 billion</td>
+</tr>
+<tr>
+<td>Source files</td>
+<td>9 million</td>
+</tr>
+<tr>
+<td>Lines of source code</td>
+<td>2 billion</td>
+</tr>
+<tr>
+<td>History</td>
+<td>35 million commits</td>
+</tr>
+<tr>
+<td>Size of content</td>
+<td>86 TB</td>
+</tr>
+<tr>
+<td>Commits per workday</td>
+<td>40,000 (16,000 by humans, 24,000 by automated systems)</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>more than 25,000, about 95% of all Google developers</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, the paper names the Linux kernel as a large open source repository with about 15 million lines of code in 40,000 files.</p>
+<div class="admonition warning">
+<p class="admonition-title">Google is not the benchmark for a normal company</p>
+<p>The scale above is orders of magnitude beyond what almost any organization has. Google could not find a commercial or open source version control system that supports it and built its own (Piper), together with a cloud-based workspace client (CitC), a distributed build and test system, a code review tool and tools for large-scale automated changes. The authors state that the model "is not for everyone" and suits organizations like Google, with an open and collaborative culture. Google itself keeps its Android and Chrome code in Git, split into more than 800 repositories in the case of Android. The example shows that the model can scale, not that it is easy or cheap.</p>
+</div>
+<p>The paper names these advantages:</p>
+<ul>
+<li><strong>One source of truth and unified versioning.</strong> There is no doubt which repository holds the authoritative version of a file.</li>
+<li><strong>Simplified dependency management.</strong> There is only one version of each dependency, which avoids the diamond dependency problem.</li>
+<li><strong>Atomic changes.</strong> A developer can rename a class or function in a single commit without breaking builds or tests.</li>
+<li><strong>Large-scale refactoring.</strong> Changes can touch hundreds or thousands of files in one operation, and tools can analyze and change the whole codebase.</li>
+<li><strong>Collaboration across teams and flexible ownership.</strong> Engineers never have to fork or merge across repositories, and team boundaries can move without moving code.</li>
+<li><strong>Code visibility and a clear tree structure.</strong></li>
+<li><strong>Trunk-based development.</strong> Most developers work at the head, and branches are used mainly for releases.</li>
+</ul>
+<p>It names the costs in three groups:</p>
+<ul>
+<li><strong>Tooling investment</strong> for development and execution, which also has to scale to the size of the repository and is computationally expensive to run.</li>
+<li><strong>Codebase complexity,</strong> including unnecessary dependencies and difficulties with code discovery. It is easy to add dependencies, so teams may not think about their dependency graph.</li>
+<li><strong>Effort invested in code health,</strong> such as tools that remove dead code, split large changes, and assign reviews.</li>
+</ul>
+<h2 id="value-for-ai-coding">Value for AI coding</h2>
+<p>For a coding agent the monorepo has the property that matters most: <strong>everything a change affects is in one place.</strong></p>
+<table>
+<thead>
+<tr>
+<th>What the agent needs</th>
+<th>In a monorepo</th>
+<th>With many repos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find all callers of what it changes</td>
+<td>Search the tree</td>
+<td>Not visible from one repo</td>
+</tr>
+<tr>
+<td>Change an API and its users together</td>
+<td>One session, one change</td>
+<td>One session per repo, a person carries the context</td>
+</tr>
+<tr>
+<td>Check that the change fits</td>
+<td>Build and test the affected part</td>
+<td>Only after merge or release</td>
+</tr>
+<tr>
+<td>Know the conventions</td>
+<td>Often one set of rules</td>
+<td>One set per repo</td>
+</tr>
+<tr>
+<td>Follow a dependency into its source</td>
+<td>The code is there</td>
+<td>Only the released artefact</td>
+</tr>
+</tbody>
+</table>
+<p>This is also why the context an agent receives is better in a monorepo: it can read the library, the callers and their tests together, and it can verify its change against them. Agents are unusually good at the mechanical parts of a cross-cutting change (finding all places, editing them consistently), so the benefit grows with the number of places.</p>
+<p>The limits are practical. A very large monorepo does not fit into the context of a model, so the agent still depends on search and on an instruction file that points to the relevant parts.</p>
+<h2 id="synthetic-monorepos">Synthetic monorepos</h2>
+<p><img alt="Separate repositories, workspace (synthetic monorepo) and monorepo: what a coding agent can see" src="../img/workspace-connections.svg"/></p>
+<p>Most organizations have many repositories already and cannot move them into one. A <strong>synthetic monorepo</strong> (also called a virtual monorepo) tries to give the benefits of a monorepo on top of the existing repositories. A tool or service typically</p>
+<ul>
+<li>assembles the repositories into one working tree or view,</li>
+<li>builds a <strong>cross-repo dependency graph</strong>, so that it knows which repos a change affects,</li>
+<li>builds and tests the affected repos together,</li>
+<li>and helps to merge the related changes of several repos.</li>
+</ul>
+<p>This sounds close to the real thing, but the repositories are still separate and that causes complexity:</p>
+<ul>
+<li><strong>No atomic change.</strong> The changes are still several commits in several repos. Merges happen one after the other, so for a short time only some of them are in.</li>
+<li><strong>Connecting the repos.</strong> Every repo must be registered, and the tool needs to understand its build system to derive dependencies. Mixed build systems make this harder.</li>
+<li><strong>Keeping the graph correct.</strong> A generated graph is only as good as the build files. Dependencies outside of them, such as a shared database, message formats or file layouts, do not appear in it.</li>
+<li><strong>CI across repos.</strong> A pipeline that checks out matching branches of several repos and builds them together is a project of its own, including permissions, caching and cost.</li>
+<li><strong>Coordinated merge.</strong> Merging many linked changes in the right order, with failures in between, needs an orchestrator that can be re-run safely.</li>
+<li><strong>Versions and releases.</strong> Each repo still has its own version and release. The tool must decide against which version of a neighbour a change is built.</li>
+<li><strong>Permissions and identity.</strong> One view over repos with different access rules must respect each of them.</li>
+<li><strong>A new dependency.</strong> The tool becomes critical infrastructure. If it is unavailable or abandoned, the way of working goes with it.</li>
+</ul>
+<p>A synthetic monorepo is therefore a way to get <em>some</em> monorepo properties without the migration, and it pays for that with tooling and operations.</p>
+<h2 id="the-workspace-is-only-a-workaround">The workspace is only a workaround</h2>
+<p>The <a href="../workspace-for-ai-coding/">lightweight workspace</a> is a smaller step in the same direction: a git repo with a repo list, a script and an agent instruction file. It gives an agent a view of all related repos and a shared branch name, and nothing more.</p>
+<div class="admonition warning">
+<p class="admonition-title">A workaround, not a replacement</p>
+<p>The workspace does not make the repos a monorepo. It gives no atomic change, no generated dependency graph, no cross-repo check and no single history. It only gets the agent into the position of seeing the code that is affected. It is meant to bridge the time until a real decision is made, and for understanding what is worth building.</p>
+</div>
+<p>Which way to go afterwards depends on the situation:</p>
+<ul>
+<li><strong>Stay with the workspace</strong>, if the number of repos is small and changes across them are rare.</li>
+<li><strong>A synthetic monorepo tool</strong>, if there are too many repos for a hand-written map and the cross-repo checks are worth the tooling.</li>
+<li><strong>A real monorepo</strong>, if most changes touch several repos anyway and the build, CI and release setup can be migrated.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ol>
+<li>Rachel Potvin, Josh Levenberg: <em>Why Google Stores Billions of Lines of Code in a Single Repository</em>. Communications of the ACM 59(7), 2016. <a href="https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/">https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/</a> (DOI: <a href="https://doi.org/10.1145/2854146">https://doi.org/10.1145/2854146</a>)</li>
+</ol>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>

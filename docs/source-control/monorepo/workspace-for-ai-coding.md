@@ -6,6 +6,9 @@
 !!! warning "A workaround"
     The workspace is a workaround, not a monorepo. It gives an agent the view of all related repos, but no atomic change, no generated dependency graph and no single history. See [Monorepos, Synthetic Monorepos and AI Coding](monorepo.md) for what a monorepo is and when to move on.
 
+!!! tip "TL;DR"
+    A small git repo (the **workspace**) lists the repos that belong together, clones them into one folder and tells the coding agent how they relate. The agent is started in that folder, so it sees all affected code instead of one repo. Changes across repos share a branch name and get one merge request per repo. Nothing in the existing repos, CI or releases changes. It is a cheap workaround that gives most of a monorepo's context for AI coding, but no atomic changes.
+
 ## Summary
 
 Coding agents work best when they can see all the code a change affects. With many separate repositories, they can't. A synthetic monorepo solves this with a tool that connects the repositories through a shared dependency graph.

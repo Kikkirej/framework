@@ -1,6 +1,6 @@
 # Post-quantum with OpenSSL
 
-Assessed as of **December 2026**.
+Assessed as of **December 2026**. Last reviewed 2026-12-28 (fact-check corrections).
 
 !!! tip "In short"
     OpenSSL 3.5 or newer supports the post-quantum algorithms and uses the hybrid `X25519MLKEM768` by default. Use it to check your servers and to try ML-DSA certificates.
@@ -11,7 +11,7 @@ Assessed as of **December 2026**.
 openssl version
 ```
 
-OpenSSL 3.5 (April 2025) is a long-term support release, supported until 2030. Debian 13 ships it. Many other distributions still have 3.0 (Ubuntu 24.04, for example). A current Alpine or Debian container is the quickest way to get it.
+OpenSSL 3.5 (April 2025) is a long-term support release, supported until 2030 ([OpenSSL release policy](https://openssl-library.org/policies/releasestrategy/)). Debian 13 ships it. Many other distributions still have 3.0 (Ubuntu 24.04, for example). A current Alpine or Debian container is the quickest way to get it.
 
 !!! note
     Your web server or proxy uses the OpenSSL it was built against, which isn't necessarily the `openssl` command on your path. See [reverse proxies](reverse-proxies.md) for how to check.
@@ -23,7 +23,7 @@ openssl s_client -connect example.com:443 -groups X25519MLKEM768 </dev/null 2>/d
   | grep -i 'group'
 ```
 
-If the server supports it, you see `Negotiated TLS1.3 group: X25519MLKEM768`. If the handshake fails, it doesn't.
+If the server supports it, you see `Negotiated TLS1.3 group: X25519MLKEM768`. If the handshake fails, the server doesn't support it, doesn't speak TLS 1.3, or can't be reached.
 
 `curl` built against OpenSSL 3.5 shows it too:
 
@@ -57,6 +57,6 @@ openssl s_server -accept 4433 -cert mldsa65.crt -key mldsa65.key \
   -groups X25519MLKEM768 -www
 ```
 
-Connect with `openssl s_client -connect localhost:4433` from a second terminal. That's a fully post-quantum handshake: ML-KEM for the key exchange, ML-DSA for the certificate.
+Connect with `openssl s_client -connect localhost:4433` from a second terminal. That's a post-quantum (hybrid) key exchange with an ML-DSA certificate: ML-KEM together with X25519 for the key exchange, ML-DSA for the certificate.
 
 Next steps: [reverse proxies](reverse-proxies.md) for real servers, [Java](java.md) for the application side.

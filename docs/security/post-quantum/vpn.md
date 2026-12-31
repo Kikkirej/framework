@@ -1,11 +1,11 @@
 # Post-quantum VPNs
 
-Assessed as of **December 2026**.
+Assessed as of **December 2026**. Last reviewed 2026-12-28 (fact-check corrections).
 
 !!! tip "In short"
-    VPN tunnels carry a lot of internal traffic, so they're worth doing early. IPsec and OpenVPN need a software update and a configuration line. WireGuard needs a pre-shared key or an add-on.
+    VPN tunnels carry a lot of internal traffic, so they're worth doing early. IPsec needs an update and a configuration line. OpenVPN 2.7 with OpenSSL 3.5 only needs the update, not a configuration line. WireGuard needs a pre-shared key or an add-on.
 
-The data inside the tunnel is encrypted with AES or ChaCha20, which is fine. What changes is the key exchange that sets up the tunnel.
+The data inside the tunnel is encrypted with AES or ChaCha20. According to NIST, BSI and others, these remain the recommended choices; the AI-lab findings name no algorithms, so this assessment may be revisited (see the [overview](index.md#what-the-problem-is)). What changes is the key exchange that sets up the tunnel.
 
 ## IPsec (IKEv2)
 
@@ -31,7 +31,7 @@ For commercial firewalls, ask the vendor about ML-KEM support. If a partner runs
 
 ## WireGuard
 
-WireGuard has no post-quantum key exchange yet. It has always had an optional pre-shared key that is mixed into the handshake, and that protects the tunnel as long as the key stays secret:
+WireGuard has no post-quantum key exchange yet. It has always had an optional pre-shared key that is mixed into the handshake, and that protects the tunnel as long as the key stays secret and was never sent over a classical channel:
 
 ```bash
 wg genpsk > peer-a-b.psk
@@ -44,7 +44,7 @@ PresharedKey = <content of peer-a-b.psk>
 AllowedIPs = 10.0.0.2/32
 ```
 
-Distribute the key over a safe channel, for example your configuration management over SSH, and not by email. `wg show` tells you whether a pre-shared key is set.
+Distribute the key over a channel that is itself post-quantum (for example SSH with OpenSSH 9.0 or newer), keep it out of plaintext repositories, and rotate it regularly. A static key that is never rotated exposes all past and future tunnel traffic if it leaks. Rosenpass (below) automates exactly this. `wg show` tells you whether a pre-shared key is set.
 
 To get a real post-quantum key exchange, [Rosenpass](https://rosenpass.eu/) runs next to WireGuard and replaces the pre-shared key every two minutes. Mesh VPN products built on WireGuard (NetBird, Tailscale and others) are adding the same idea; check their documentation.
 

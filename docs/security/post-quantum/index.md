@@ -1,6 +1,6 @@
 # Post-quantum cryptography
 
-Assessed as of **December 2026**. Last reviewed 2026-12-28 (fact-check corrections).
+Assessed as of **December 2026**. Last reviewed 2026-12-31 (SSH authentication added).
 
 !!! tip "In short"
     * According to NIST, BSI and others, the quantum threat is to public-key cryptography (RSA, Diffie-Hellman and elliptic curves, used for key exchange and signatures); AES-256 and SHA-2/SHA-3 remain the recommended choices. The AI-lab findings name no algorithms, so this assessment may be revisited.
@@ -73,7 +73,7 @@ graph TD
 * TLS is the main task, and mostly an update. OpenSSL 3.5 and later and Go 1.24 and later use the hybrid key exchange `X25519MLKEM768` by default. Java needs JDK 27 or later, or a vendor backport (see [Java](java.md)). See [reverse proxies](reverse-proxies.md), [Java](java.md) and [other languages](languages.md).
 * Managed load balancers and service meshes each have their own defaults. See [cloud and Kubernetes](cloud-kubernetes.md).
 * VPNs carry a lot of internal traffic, and the fix differs per VPN type. See [VPN](vpn.md).
-* SSH has used post-quantum key exchange by default since OpenSSH 9.0. Check old servers. See [SSH](ssh.md).
+* SSH has used post-quantum key exchange by default since OpenSSH 9.0. Check old servers. Hybrid post-quantum host and user keys exist in OpenSSH 10.6 and later but are draft-based; most teams should wait. See [SSH](ssh.md).
 * Most certificates and signatures can wait, except for firmware, devices you buy now, long-lived root keys and documents that must stay verifiable for years. See [signing](signing.md).
 
 ## Getting started

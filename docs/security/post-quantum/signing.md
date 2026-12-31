@@ -1,6 +1,6 @@
 # Signatures, certificates and tokens
 
-Assessed as of **December 2026**. Last reviewed 2026-12-28 (fact-check corrections).
+Assessed as of **December 2026**. Last reviewed 2026-12-31 (SSH authentication added).
 
 !!! tip "In short"
     Most certificates and signatures can wait: a signing key only has to hold as long as it's trusted, and public CAs, browsers, Git and Sigstore don't support the new algorithms yet. Exceptions: firmware, devices you buy now, long-lived root keys, and documents that must stay verifiable for years.
@@ -17,7 +17,8 @@ A signing key only has to resist attack for as long as anything still trusts it.
 | Internal PKI, mTLS | ML-DSA works with OpenSSL 3.5, JDK 24+, Go 1.27, .NET 10 | Try it in a lab ([OpenSSL](openssl.md#certificates)). A new internal root CA you build now falls under the exceptions above |
 | Cloud KMS | [AWS KMS](https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures) supports ML-DSA keys | Use for new signing keys where it fits |
 | HSMs | Depends on vendor and firmware | Ask your vendor |
-| Git commits, SSH keys | No post-quantum option known as of December 2026 | Wait |
+| SSH keys | Hybrid ML-DSA keys in OpenSSH 10.6 and later (IETF draft, not final), see [SSH](ssh.md#authentication-host-keys-user-keys-cas) | Wait for broader support; long-lived SSH CAs are an exception |
+| Git commits | Not verified whether Git SSH signing works with the new key types | Wait |
 | OpenPGP / GnuPG | Standard published (RFC 9980); GnuPG 2.5 can encrypt with ML-KEM, not sign | Use ML-KEM keys for long-lived encrypted files (this is key exchange, not signing, see [overview](index.md#what-the-problem-is)) |
 | Container signing (Sigstore) | No post-quantum support known as of December 2026 | Wait |
 | JWT and other tokens | ML-DSA standardised for JOSE/COSE ([RFC 9964](https://datatracker.ietf.org/doc/rfc9964/)) | Low priority, tokens are short-lived |
